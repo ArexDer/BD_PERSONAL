@@ -1,0 +1,96 @@
+ARQUITECTURA .....
+
+Microservicio Registro Laboratorios
+├── API Gateway
+├── Servicios:
+│   ├── Auth Service (Web + Móvil)
+│   ├── User Management
+│   ├── Laboratory Service
+│   ├── Equipment Service
+│   ├── Usage Registry Service
+│   └── Incident Service
+├── Base de Datos MySQL
+└── Mobile SDK
+
+-------------------------------------------------
+-------------------------------------------------\
+
+ENDPOINTS PIRNCIPALES......
+
+// AUTENTICACIÓN
+POST /api/auth/login              // Login tradicional
+POST /api/auth/biometric-login    // Login con huella
+POST /api/auth/register-biometric // Registrar huella
+
+// REGISTRO DE USO
+POST /api/usage/start-session     // Iniciar sesión en lab
+PUT /api/usage/end-session/{id}   // Finalizar sesión
+GET /api/usage/history            // Historial de uso
+
+// NOVEDADES
+POST /api/incidents/report        // Reportar novedad
+GET /api/incidents                // Listar novedades
+PUT /api/incidents/{id}/status    // Actualizar estado
+
+// MÓVIL
+GET /api/mobile/labs              // Labs disponibles
+POST /api/mobile/quick-register   // Registro rápido
+
+-------------------------------------------------
+-------------------------------------------------\
+Flujo de Autenticación Biométrica Móvil
+
+Registro de Huella(javascript)
+// App móvil captura huella → genera hash
+POST /api/auth/register-biometric
+{
+  "userId": 123,
+  "biometricHash": "hash_de_huella",
+  "deviceId": "device_unique_id"
+}
+
+Login con Huella (javascript)
+POST /api/auth/biometric-login
+{
+  "biometricHash": "hash_capturado",
+  "deviceId": "device_unique_id"
+}
+
+-------------------------------------------------
+-------------------------------------------------\
+Tecnologías Recomendadas:
+
+    Backend: Node.js + Express / Spring Boot
+
+    Base de Datos: MySQL / PostgreSQL
+
+    Autenticación: JWT + Bcrypt
+
+    Mobile: React Native / Flutter
+
+    Biométrico: React Native Fingerprint Scanner / Android Biometric API
+
+    API: RESTful + WebSocket para notificaciones en tiempo real
+
+
+-------------------------------------------------
+-------------------------------------------------\
+Consideraciones Móvil Específicas:
+
+    Almacenamiento seguro del hash biométrico
+
+    Sincronización offline para zonas sin conectividad
+
+    Caché de datos frecuentes (laboratorios, usuarios)
+
+    Notificaciones push para cambios de estado en novedades
+
+
+
+-------------------------------------------------
+-------------------------------------------------\
+https://www.enterprisedb.com/downloads/postgres-postgresql-downloads
+\
+
+-------------------------------------------------
+-------------------------------------------------\
